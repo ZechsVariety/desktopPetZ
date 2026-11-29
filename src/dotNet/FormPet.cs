@@ -1901,6 +1901,7 @@ namespace DesktopPet
                     Program.Mainthread.KillSheep(this);
                     Program.MyData.SetXml(File.ReadAllText(file), "..");
                     Program.Mainthread.LoadNewXMLFromString(File.ReadAllText(file));
+                    Program.MyData.ClearMultiXml();
                     break;  // Currently only 1 file, in future maybe more animations at the same time
                 }
             }

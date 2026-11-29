@@ -94,4 +94,7 @@ v1.2 (WIP)
 
   * Fixed inability to type operators (-, /, \*) in text fields
   * Renamed to PetEditor-Z because it may receive unique features soon
+* Bug fixes:
+
+  * Pet set clears when dragging and dropping a pet XML
 
