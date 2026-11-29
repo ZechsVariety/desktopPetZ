@@ -93,6 +93,7 @@ v1.2 (WIP)
 * Pet Editor v0.9.1:
 
   * Fixed inability to type operators (-, /, \*) in text fields
+  * Show filename in window title
   * Renamed to PetEditor-Z because it may receive unique features soon
 * Tweaks and bug fixes:
 

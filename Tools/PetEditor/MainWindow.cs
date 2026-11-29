@@ -411,6 +411,8 @@ namespace PetEditor
             XmlTools.FillMissingDataOnXML();
 
             UpdateData();
+
+            Text = FileName + " | " + Application.ProductName + " - ver." + Application.ProductVersion;
         }
 
         private void toolStripButton3_Click(object sender, EventArgs e)
