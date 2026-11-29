@@ -94,7 +94,8 @@ v1.2 (WIP)
 
   * Fixed inability to type operators (-, /, \*) in text fields
   * Renamed to PetEditor-Z because it may receive unique features soon
-* Bug fixes:
+* Tweaks and bug fixes:
 
   * Pet set clears when dragging and dropping a pet XML
+  * Holding SHIFT while clicking the toolbar icon opens the options menu. Very handy for if you load a broken animation
 

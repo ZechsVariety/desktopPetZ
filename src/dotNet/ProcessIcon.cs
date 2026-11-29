@@ -99,6 +99,13 @@ namespace DesktopPet
             {
                 // Start Windows Explorer.
                 Program.Mainthread.TopMostSheeps();
+
+                // Open options if SHIFT key is held
+                Keys ks = Control.ModifierKeys;
+                if (ks == Keys.Shift)
+                {
+                    Program.OpenOptionDialog();
+                }
             }
         }
 

@@ -93,7 +93,7 @@ namespace DesktopPet
 			// Item: Options.
 			item = new ToolStripMenuItem
 			{
-				Text = "&Options"
+				Text = "&Pets and Options"
 			};
 			item.Click += new EventHandler(Options_Click);
             item.Image = Resources.option;

@@ -44,6 +44,7 @@ All of these features are available in DesktopPet-Z
 * Retain your pet count when loading a new pet
 * "Kill all" button >:)
 * Much higher pet limit
+* Many small improvements
 
 
 
