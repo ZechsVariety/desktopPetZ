@@ -99,4 +99,5 @@ v1.2 (WIP)
 
   * Pet set clears when dragging and dropping a pet XML
   * Holding SHIFT while clicking the toolbar icon opens the options menu. Very handy for if you load a broken animation
+  * Fixed pets occasionally getting stuck to your mouse when they have a child attached to their drag animation
 

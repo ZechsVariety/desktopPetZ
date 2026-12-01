@@ -603,7 +603,7 @@ namespace DesktopPet
                 PrevPositionY = PositionY;
                 
 				PositionX = Left = Cursor.Position.X - Width / 2;
-				PositionY = Top = Cursor.Position.Y - 2;
+				PositionY = Top = Cursor.Position.Y - 10;
                 return;
             }
 
