@@ -288,10 +288,10 @@ namespace XmlData
         [XmlAttribute("animationid")]
         public int Id;
         /// <summary>
-        ///  Probability (in %) that this sound will be played together with the animation.
+        ///  Probability (in %) that this sound will be played together with the animation (default: 100).
         /// </summary>
         [XmlElement("probability")]
-        public int Probability;
+        public int Probability = 100;
         /// <summary>
         ///  How many times the sound should loop (default: 0). 1 means that the sound will play 2 times.
         /// </summary>

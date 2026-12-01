@@ -94,6 +94,7 @@ v1.2 (WIP)
 
   * Fixed inability to type operators (-, /, \*) in text fields
   * Show filename in window title
+  * Set default sound probability to 100%
   * Renamed to PetEditor-Z because it may receive unique features soon
 * Tweaks and bug fixes:
 
