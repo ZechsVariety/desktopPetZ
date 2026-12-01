@@ -267,7 +267,9 @@ namespace PetEditor
             {
                 spawnsLoaded = true;
                 richTextBox1.KeyDown += richTextBox_KeyDown;
+                richTextBox1.Click += richTextBox_Click;
                 richTextBox2.KeyDown += richTextBox_KeyDown;
+                richTextBox2.Click += richTextBox_Click;
             }
             var listItems = XmlTools.GetAnimationList();
             comboBox1.Items.Clear();
@@ -422,12 +424,19 @@ namespace PetEditor
             {
                 animationLoaded = true;
                 richTextBox4.KeyDown += richTextBox_KeyDown;
+                richTextBox4.Click += richTextBox_Click;
                 richTextBox5.KeyDown += richTextBox_KeyDown;
+                richTextBox5.Click += richTextBox_Click;
                 richTextBox6.KeyDown += richTextBox_KeyDown;
+                richTextBox6.Click += richTextBox_Click;
                 richTextBox8.KeyDown += richTextBox_KeyDown;
+                richTextBox8.Click += richTextBox_Click;
                 richTextBox9.KeyDown += richTextBox_KeyDown;
+                richTextBox9.Click += richTextBox_Click;
                 richTextBox10.KeyDown += richTextBox_KeyDown;
+                richTextBox10.Click += richTextBox_Click;
                 richTextBox12.KeyDown += richTextBox_KeyDown;
+                richTextBox12.Click += richTextBox_Click;
 
                 listView1.SmallImageList = XmlTools.AnimationIcons;
                 listView1.LargeImageList = XmlTools.AnimationImages;
@@ -848,7 +857,9 @@ namespace PetEditor
             {
                 childsLoaded = true;
                 richTextBox11.KeyDown += richTextBox_KeyDown;
+                richTextBox11.Click += richTextBox_Click;
                 richTextBox7.KeyDown += richTextBox_KeyDown;
+                richTextBox7.Click += richTextBox_Click;
             }
             var listItems = XmlTools.GetAnimationList();
             comboBox4.Items.Clear();
@@ -1217,8 +1228,7 @@ namespace PetEditor
         {
             var rtb = (RichTextBox)sender;
             // https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.keys
-            // TODO: add keys from non-US keyboards
-            List<int> acceptedKeys = new List<int> {3, 8, 12, 16, 17, 18, 35, 36, 37, 38, 39, 40, 46, '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ' ', 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 187, 189, 190, 191, 219, 220, 221, 226 };
+            //List<int> acceptedKeys = new List<int> {3, 8, 12, 16, 17, 18, 35, 36, 37, 38, 39, 40, 46, '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ' ', 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 187, 189, 190, 191, 219, 220, 221, 226 };
 
             // Use to list all accepted keys
             /*
@@ -1226,15 +1236,7 @@ namespace PetEditor
                 Console.WriteLine(i + ". " + acceptedKeys[i] + " " + (Keys)acceptedKeys[i]);
             */
 
-            if (!acceptedKeys.Contains(e.KeyValue))
-            {
-                Point p = rtb.PointToScreen(rtb.GetPositionFromCharIndex(0));
-                p.Y += 20;
-                contextMenuStrip1.Tag = rtb;
-                contextMenuStrip1.Show(p);
-                e.Handled = true;
-            }
-            else if(e.KeyValue == 8)
+            if(e.KeyValue == 8) // backspace
             {
                 if(rtb.SelectionLength > 0)
                 {
@@ -1265,8 +1267,20 @@ namespace PetEditor
                         break;
                     }
                 }
-                e.Handled = true;
             }
+            e.Handled = true;
+        }
+
+        private void richTextBox_Click(object sender, EventArgs e)
+        {
+            var rtb = (RichTextBox)sender;
+
+            Point p = rtb.PointToScreen(rtb.GetPositionFromCharIndex(0));
+            p.Y += 20;
+            contextMenuStrip1.Tag = rtb;
+            contextMenuStrip1.Show(p);
+
+            rtb.Focus();
         }
 
         private void toolStripMenuItem_Click(object sender, EventArgs e)
