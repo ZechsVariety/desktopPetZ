@@ -263,6 +263,9 @@ namespace DesktopPet
         /// <param name="first">If it is playing a spawn for the first time. Does not have any functionality for the moment.</param>
         public void Play(bool first, int forceSpawn = -1)
         {
+            if (first)
+                Text = "DesktopPet-Z: " + Xml.AnimationXML.Header.Petname;
+
             //if you have a pet set selected, and it's not the first time spawning (ie: it just died), randomize the pet.
             if(!first && Properties.Settings.Default.multiXml != "")
             {
@@ -774,7 +777,7 @@ namespace DesktopPet
                             {
                                 int iBorderAnimation = -1;
 
-                                if(window.Value == "Sheep")
+                                if (window.Value.Contains("DesktopPet-Z: " + Xml.AnimationXML.Header.Petname))
                                 {
                                     // Determine which "only" value the pet interaction can use
                                     TNextAnimation.TOnly only = TNextAnimation.TOnly.NONE;
@@ -863,7 +866,7 @@ namespace DesktopPet
                             {
                                 int iBorderAnimation = -1;
 
-                                if (window.Value == "Sheep")
+                                if (window.Value.Contains("DesktopPet-Z: " + Xml.AnimationXML.Header.Petname))
                                 {
                                     // Determine which "only" value the pet interaction can use
                                     TNextAnimation.TOnly only = TNextAnimation.TOnly.NONE;
@@ -1561,7 +1564,7 @@ namespace DesktopPet
                     NativeMethods.GetWindowText(hWnd, sTitle, 128);
 
                     // Sheep windows doesn't have a title bar, but we want detect if another pet is present
-                    if (sTitle.ToString() == "Sheep") { }
+                    if (sTitle.ToString() == "Sheep" || sTitle.ToString().Contains("DesktopPetZ: ")) { }
                     // If there is no title bar, continue enumerating other windows
                     else if (!NativeMethods.GetTitleBarInfo(hWnd, ref titleBarInfo)) return true;
                     // If title bar is not visible, continue enumerating other windows
