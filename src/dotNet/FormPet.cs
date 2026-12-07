@@ -263,8 +263,7 @@ namespace DesktopPet
         /// <param name="first">If it is playing a spawn for the first time. Does not have any functionality for the moment.</param>
         public void Play(bool first, int forceSpawn = -1)
         {
-            if (first)
-                Text = "DesktopPet-Z: " + Xml.AnimationXML.Header.Petname;
+            Text = "DesktopPet-Z: " + Xml.AnimationXML.Header.Petname;
 
             //if you have a pet set selected, and it's not the first time spawning (ie: it just died), randomize the pet.
             if(!first && Properties.Settings.Default.multiXml != "")
@@ -384,6 +383,8 @@ namespace DesktopPet
 			/// <param name="child">The child to play (more than 1 childs can be played at the same time).</param>
 		public void PlayChild(int aniID, TChild child)
         {
+            Text = "DesktopPet-Z: " + Xml.AnimationXML.Header.Petname;
+
             timer1.Enabled = false;                     // Stop the timer
 
 			AnimationStep = 0;                          // First step
@@ -1564,7 +1565,7 @@ namespace DesktopPet
                     NativeMethods.GetWindowText(hWnd, sTitle, 128);
 
                     // Sheep windows doesn't have a title bar, but we want detect if another pet is present
-                    if (sTitle.ToString() == "Sheep" || sTitle.ToString().Contains("DesktopPetZ: ")) { }
+                    if (sTitle.ToString() == "Sheep" || sTitle.ToString().Contains("DesktopPet-Z: ")) { }
                     // If there is no title bar, continue enumerating other windows
                     else if (!NativeMethods.GetTitleBarInfo(hWnd, ref titleBarInfo)) return true;
                     // If title bar is not visible, continue enumerating other windows
